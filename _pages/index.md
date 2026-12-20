@@ -20,7 +20,9 @@ help of [Jekyll](https://jekyllrb.com/),
 [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/),
 [the OpenAI API](https://openai.com/api/) and a bit of
 [Perl code](https://github.com/davorg/modern-css-daily/blob/main/bin/generate_post)
-to glue it all together, I built this site.
+to glue it all together, I built this site. It now uses
+[Minimal Improvements](https://github.com/davorg/minimal-improvements), my fork
+of Minimal Mistakes.
 
 Each day, we'll have a new article about a CSS feature that has been added
 since I stopped taking notice about twenty years ago. There's an RSS feed for

@@ -26,7 +26,7 @@ baseurl: ""
 email: hello@davecross.co.uk
 github_username:  davorg
 
-remote_theme: mmistakes/minimal-mistakes
+remote_theme: davorg/minimal-improvements@v0.6.1
 plugins:
   - jekyll-include-cache
   - jekyll-remote-theme
@@ -34,7 +34,7 @@ plugins:
   - jekyll-feed
   - jekyll-sitemap
 
-# Minimal Mistakes Settings
+# Theme settings
 minimal_mistakes_skin: "default"
 markdown: kramdown
 highlighter: rouge
