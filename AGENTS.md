@@ -7,3 +7,6 @@
   installers as `root` in this repository.
 - Before handing work back, verify that every path under the repository is
   owned by `dave:dave` and repair any mismatch.
+
+See the [maintainer guide](.github/README.md) for the generator, site build,
+publishing workflow, and recovery steps.
