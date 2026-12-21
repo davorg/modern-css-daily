@@ -10,7 +10,7 @@
 | [`data/covered-features.json`](../data/covered-features.json) | Historical topic names used to exclude repeats during generation. It is a JSON array of strings and changes in the same commit as each generated post. It includes older duplicate names, aliases and titles retained for corrections. |
 | [`bin/generate_post`](../bin/generate_post) and [`cpanfile`](../cpanfile) | Generator and its Perl dependencies. The script expects the repository root as its working directory. |
 | [`workflows/daily-css.yml`](workflows/daily-css.yml) | Scheduled and manual generation, then commit and push. |
-| [`_pages/index.md`](../_pages/index.md), [`_layouts/home.html`](../_layouts/home.html) and [`archive.md`](../archive.md) | Home page copy, the ten newest articles on `/`, and the full reverse-chronological list at `/archive/`. |
+| [`_pages/index.md`](../_pages/index.md), the theme home layout and [`archive.md`](../archive.md) | Home page copy, the ten newest articles on `/`, and the full reverse-chronological list at `/archive/`. |
 | [`_config.yml`](../_config.yml), [`_data/navigation.yml`](../_data/navigation.yml) and [`img/`](../img/) | Site settings, the remote Minimal Improvements theme, navigation and branding. The navigation item labelled “Home” intentionally links to Dave Cross’s main site. |
 | [`Gemfile`](../Gemfile), [`Gemfile.lock`](../Gemfile.lock) and [`CNAME`](../CNAME) | Local Jekyll dependencies and the custom GitHub Pages domain. |
 
@@ -28,9 +28,13 @@ bundle exec jekyll serve
 
 Open `http://127.0.0.1:4000/`. For a one-off build, use `bundle exec jekyll build`. The theme is pinned to a [Minimal Improvements release](https://github.com/davorg/minimal-improvements/releases) in `_config.yml`. Jekyll downloads it at build time, so the build needs network access even when the gems are installed. The local build goes to the ignored `_site/` directory by default. Check the home page, `/archive/`, `/feed.xml` and a dated article after changes to layouts, front matter or site configuration. Restart `jekyll serve` after changing `_config.yml`.
 
-## Theme overrides
+## Homepage configuration
 
-[`_layouts/home.html`](../_layouts/home.html) is the site’s only layout override. It shows ten recent articles and links to the full archive without adding paginated home pages. Two options would let this site use the theme’s home layout directly. A post limit independent of pagination would cap the list, and a configurable archive link would let the site supply its own URL and label.
+The site pins Minimal Improvements v1.0.0 and uses its home layout without a
+local override. `home.post_limit: 10` selects the ten newest visible articles,
+and `home.archive_link` supplies the `/archive/` URL and existing link label.
+The site does not enable homepage pagination. Keep these settings in
+`_config.yml` when updating the theme.
 
 [`archive.md`](../archive.md) uses the theme’s `collection` layout with `collection: posts`. Keep it as a standalone page so Jekyll treats `page.collection` as the requested list of posts. Inside `_pages/`, Jekyll gives that property the value `pages` because `_pages` is a document collection in this repository. The article count and `/archive/` URL come from the page itself.
 

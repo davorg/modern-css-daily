@@ -26,7 +26,7 @@ baseurl: ""
 email: hello@davecross.co.uk
 github_username:  davorg
 
-remote_theme: davorg/minimal-improvements@v0.6.1
+remote_theme: davorg/minimal-improvements@v1.0.0
 plugins:
   - jekyll-include-cache
   - jekyll-remote-theme
@@ -35,7 +35,7 @@ plugins:
   - jekyll-sitemap
 
 # Theme settings
-minimal_mistakes_skin: "default"
+minimal_improvements_skin: "default"
 markdown: kramdown
 highlighter: rouge
 
@@ -87,3 +87,10 @@ defaults:
       path: ""
     values:
       seo_description_max_words: 20
+
+# A short homepage; the full archive remains a separate page.
+home:
+  post_limit: 10
+  archive_link:
+    url: /archive/
+    label: View the full archive →
